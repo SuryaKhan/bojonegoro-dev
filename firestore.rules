@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Profil anggota: bisa dibaca publik untuk direktori,
+    // hanya pemilik akun yang dapat menulis/mengubah datanya sendiri.
+    match /members/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    // Showcase karya lokal: publik dapat membaca dan mengajukan karya baru.
+    match /showcase_projects/{projectId} {
+      allow read: if true;
+      allow create: if request.resource.data.title is string
+                    && request.resource.data.title.size() > 0
+                    && request.resource.data.tagline is string;
+      allow update, delete: if false;
+    }
+
+    // Usulan topik / Call for Speakers: siapa saja dapat mengirim usulan.
+    match /topic_proposals/{proposalId} {
+      allow read: if false;
+      allow create: if request.resource.data.name is string
+                    && request.resource.data.topic is string;
+      allow update, delete: if false;
+    }
+
+    // RSVP Event: siapa saja dapat mendaftar hadir ke event.
+    match /event_rsvps/{rsvpId} {
+      allow read: if false;
+      allow create: if request.resource.data.eventId is string
+                    && request.resource.data.name is string;
+      allow update, delete: if false;
+    }
+
+    // Pengajuan kolaborasi kampus / UMKM / partner.
+    match /collaboration_requests/{reqId} {
+      allow read: if false;
+      allow create: if request.resource.data.organization is string
+                    && request.resource.data.contact is string;
+      allow update, delete: if false;
+    }
+  }
+}
