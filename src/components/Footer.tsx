@@ -22,7 +22,7 @@ export function Footer() {
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
               <li>
-                <Link href="/#tentang" className="hover:text-cyan-600 dark:hover:text-[#00D4FF]">
+                <Link href="/tentang" className="hover:text-cyan-600 dark:hover:text-[#00D4FF]">
                   Tentang Komunitas
                 </Link>
               </li>

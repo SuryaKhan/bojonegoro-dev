@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${baseUrl}/tentang`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/showcase`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/anggota`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/jurnal`, changeFrequency: "weekly", priority: 0.8 },

@@ -9,7 +9,7 @@ import { useTheme } from "./ThemeProvider";
 import { useAuth } from "./AuthProvider";
 
 const NAV_LINKS = [
-  { href: "/#tentang", label: "Tentang" },
+  { href: "/tentang", label: "Tentang" },
   { href: "/#event", label: "Event" },
   { href: "/showcase", label: "Showcase" },
   { href: "/anggota", label: "Anggota" },
