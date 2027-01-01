@@ -84,8 +84,33 @@ export function NetworkBackground() {
       const secondaryDot =
         theme === "dark" ? "rgba(56, 189, 248, 0.45)" : "rgba(2, 132, 199, 0.38)";
 
+      // Subtle cursor spotlight glow over the architectural grid
+      if (mouse.active) {
+        const glowRadius = 240;
+        const grad = ctx.createRadialGradient(
+          mouse.x,
+          mouse.y,
+          0,
+          mouse.x,
+          mouse.y,
+          glowRadius
+        );
+        if (theme === "dark") {
+          grad.addColorStop(0, "rgba(0, 212, 255, 0.12)");
+          grad.addColorStop(0.5, "rgba(14, 165, 233, 0.05)");
+          grad.addColorStop(1, "rgba(0, 212, 255, 0)");
+        } else {
+          grad.addColorStop(0, "rgba(8, 145, 178, 0.10)");
+          grad.addColorStop(0.5, "rgba(14, 165, 233, 0.04)");
+          grad.addColorStop(1, "rgba(8, 145, 178, 0)");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      const time = performance.now() * 0.0015;
       const maxDist = 150;
-      const mouseDist = 170;
+      const mouseDist = 185;
 
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -130,23 +155,44 @@ export function NetworkBackground() {
           const mdy = a.y - mouse.y;
           const mDist = Math.hypot(mdx, mdy);
           if (mDist < mouseDist) {
+            const strength = 1 - mDist / mouseDist;
             ctx.beginPath();
             ctx.strokeStyle = mouseLineColor;
-            ctx.globalAlpha = (1 - mDist / mouseDist) * 0.9;
+            ctx.globalAlpha = strength * 0.85;
             ctx.lineWidth = 1.15;
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(mouse.x, mouse.y);
             ctx.stroke();
+
+            // Traveling data-packet pulse along active cursor connections
+            const t = (time + i * 0.27) % 1;
+            const px = a.x + (mouse.x - a.x) * t;
+            const py = a.y + (mouse.y - a.y) * t;
+            ctx.beginPath();
+            ctx.globalAlpha = strength * 0.95;
+            ctx.fillStyle = primaryDot;
+            ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
       }
 
       ctx.globalAlpha = 1;
       for (const n of nodes) {
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
         ctx.fillStyle = n.isAccent ? primaryDot : secondaryDot;
-        ctx.fill();
+        if (n.isAccent) {
+          // Crisp rotated square tech node for visual contrast
+          ctx.save();
+          ctx.translate(n.x, n.y);
+          ctx.rotate(Math.PI / 4);
+          const s = n.radius * 1.5;
+          ctx.fillRect(-s / 2, -s / 2, s, s);
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       if (!prefersReducedMotion) {

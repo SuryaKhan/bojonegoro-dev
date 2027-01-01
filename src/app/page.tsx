@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { COMMUNITY_STATS } from "@/data/community";
 import { HeroTerminal } from "@/components/home/HeroTerminal";
+import { NetworkBackground } from "@/components/NetworkBackground";
 import { BentoAboutStructure } from "@/components/home/BentoAboutStructure";
 import { AgendaSection } from "@/components/home/AgendaSection";
 import { JournalSection } from "@/components/home/JournalSection";
@@ -20,6 +21,9 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_60%,transparent_100%)]"
           aria-hidden="true"
         />
+
+        {/* Interactive Network & Spotlight Canvas */}
+        <NetworkBackground />
 
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
