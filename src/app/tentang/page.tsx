@@ -103,17 +103,32 @@ export default function TentangPage() {
               </h2>
               <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
                 <p>
-                  Banyak developer, desainer, dan talenta digital di Bojonegoro yang sebenarnya
-                  aktif belajar maupun bekerja secara remote, tetapi belum memiliki wadah berkumpul
-                  yang terbuka dan terhubung satu sama lain.
-                </p>
-                <p>
                   <strong className="font-semibold text-slate-900 dark:text-white">
                     BojonegoroDev
                   </strong>{" "}
-                  hadir sebagai komunitas teknologi yang berdiri secara mandiri dan independen—bebas
-                  dari batasan institusi maupun level keahlian. Siapa saja yang punya ketertarikan
-                  di dunia teknologi bisa bergabung, berdiskusi, dan tumbuh bersama.
+                  adalah komunitas teknologi yang berfokus pada pengembangan skill, kolaborasi,
+                  dan inovasi di bidang IT. Didirikan pada tanggal{" "}
+                  <strong className="font-semibold text-slate-900 dark:text-white">
+                    1 Januari 2027
+                  </strong>
+                  , komunitas ini hadir untuk menghubungkan developer, desainer, pelajar, pekerja
+                  remote, dan profesional IT di Bojonegoro dalam satu ekosistem yang saling
+                  mendukung dan berbagi ilmu.
+                </p>
+                <p>
+                  Sebagai komunitas yang berdiri secara{" "}
+                  <strong className="font-semibold text-slate-900 dark:text-white">
+                    mandiri dan independen
+                  </strong>
+                  , BojonegoroDev tidak berada di bawah naungan institusi maupun bagian dari
+                  struktur organisasi mana pun. Kami membuka ruang seluas-luasnya bagi talenta
+                  digital lokal untuk saling mengenal dan tumbuh bersama dari daerah.
+                </p>
+                <p>
+                  Dengan semangat kolaboratif, kami berkomitmen menciptakan lingkungan yang
+                  mendukung pembelajaran, eksplorasi, dan pengembangan ide kreatif—mulai dari
+                  pengembangan web, aplikasi mobile, desain UI/UX, AI, hingga proyek open-source
+                  yang bermanfaat bagi masyarakat dan UMKM di Bojonegoro.
                 </p>
               </div>
             </div>
