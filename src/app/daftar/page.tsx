@@ -8,6 +8,29 @@ import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Sparkles, UserPlus } from "lucide-react";
 import { auth, db, isFirebaseConfigured } from "@/lib/firebase";
 
+const OCCUPATION_OPTIONS = [
+  "Pelajar / Mahasiswa",
+  "Software Engineer / Developer",
+  "UI/UX & Product Designer",
+  "Freelancer / Remote Worker",
+  "IT Support / Network / SysAdmin",
+  "Pekerja Non-IT / Career Switcher",
+  "Lainnya",
+];
+
+const TECH_INTERESTS = [
+  "Web Development",
+  "Mobile Development",
+  "AI & Machine Learning",
+  "Data Science & Analytics",
+  "UI/UX & Product Design",
+  "DevOps & Cloud",
+  "Cyber Security",
+  "IoT & Hardware",
+  "QA & Testing",
+  "IT Support & Networking",
+];
+
 function DaftarForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -16,7 +39,13 @@ function DaftarForm() {
   const [nickname, setNickname] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [interest, setInterest] = useState("");
+  const [occupation, setOccupation] = useState("");
+  const [institution, setInstitution] = useState("");
+  const [location, setLocation] = useState("");
+  const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
+  const [github, setGithub] = useState("");
+  const [linkedin, setLinkedin] = useState("");
+  const [portfolio, setPortfolio] = useState("");
   const [dismissedDivision, setDismissedDivision] = useState(false);
   const requestedDivision = dismissedDivision ? null : divisiParam;
   const [password, setPassword] = useState("");
@@ -26,6 +55,12 @@ function DaftarForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+
+  const toggleInterest = (topic: string) => {
+    setSelectedInterests((prev) =>
+      prev.includes(topic) ? prev.filter((item) => item !== topic) : [...prev, topic]
+    );
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -77,13 +112,25 @@ function DaftarForm() {
         displayName: resolvedNickname,
       });
 
+      const resolvedInterest =
+        selectedInterests.length > 0
+          ? selectedInterests.join(", ")
+          : occupation || "Tech Enthusiast";
+
       await setDoc(doc(db, "members", cred.user.uid), {
         uid: cred.user.uid,
         fullName: resolvedFullName,
         nickname: resolvedNickname,
         email: email.trim(),
         whatsapp: whatsapp.trim(),
-        interest: interest.trim(),
+        occupation: occupation || null,
+        institution: institution.trim() || null,
+        location: location.trim() || "Bojonegoro",
+        interest: resolvedInterest,
+        skills: selectedInterests,
+        github: github.trim() || null,
+        linkedin: linkedin.trim() || null,
+        portfolio: portfolio.trim() || null,
         requestedDivision: requestedDivision || null,
         tier: "Member",
         createdAt: serverTimestamp(),
@@ -251,18 +298,119 @@ function DaftarForm() {
               </div>
             </div>
 
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+                  Pekerjaan / Status{" "}
+                  <span className="font-normal text-slate-400">(opsional)</span>
+                </label>
+                <select
+                  value={occupation}
+                  onChange={(e) => setOccupation(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white dark:focus:bg-[#0A1324] dark:border-slate-700 dark:bg-[#0A1324] dark:text-white dark:focus:border-[#00D4FF]"
+                >
+                  <option value="">-- Pilih Status / Profesi --</option>
+                  {OCCUPATION_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+                  Instansi / Kampus / Sekolah{" "}
+                  <span className="font-normal text-slate-400">(opsional)</span>
+                </label>
+                <input
+                  type="text"
+                  value={institution}
+                  onChange={(e) => setInstitution(e.target.value)}
+                  placeholder="Contoh: UNIGORO / SMKN 2 / Freelance"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white dark:focus:bg-[#0A1324] dark:border-slate-700 dark:bg-[#0A1324] dark:text-white dark:focus:border-[#00D4FF]"
+                />
+              </div>
+            </div>
+
             <div>
               <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
-                Minat / Tech Stack{" "}
+                Domisili Kecamatan / Kota{" "}
                 <span className="font-normal text-slate-400">(opsional)</span>
               </label>
               <input
                 type="text"
-                value={interest}
-                onChange={(e) => setInterest(e.target.value)}
-                placeholder="Contoh: Web Dev, Next.js, UI/UX, Mobile, AI"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                placeholder="Contoh: Bojonegoro Kota / Kapas / Luar Bojonegoro"
                 className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white dark:focus:bg-[#0A1324] dark:border-slate-700 dark:bg-[#0A1324] dark:text-white dark:focus:border-[#00D4FF]"
               />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+                Minat &amp; Bidang Teknologi{" "}
+                <span className="font-normal text-slate-400">(opsional, bisa pilih lebih dari satu)</span>
+              </label>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {TECH_INTERESTS.map((topic) => {
+                  const active = selectedInterests.includes(topic);
+                  return (
+                    <button
+                      key={topic}
+                      type="button"
+                      onClick={() => toggleInterest(topic)}
+                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                        active
+                          ? "border-cyan-500 bg-cyan-50 text-cyan-800 dark:border-[#00D4FF] dark:bg-cyan-500/15 dark:text-[#00D4FF]"
+                          : "border-slate-200 bg-slate-50/60 text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-[#0A1324] dark:text-slate-300 dark:hover:border-slate-600"
+                      }`}
+                    >
+                      {active ? "✓ " : "+ "}
+                      {topic}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+                  GitHub <span className="font-normal text-slate-400">(opsional)</span>
+                </label>
+                <input
+                  type="url"
+                  value={github}
+                  onChange={(e) => setGithub(e.target.value)}
+                  placeholder="https://github.com/..."
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white dark:focus:bg-[#0A1324] dark:border-slate-700 dark:bg-[#0A1324] dark:text-white dark:focus:border-[#00D4FF]"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+                  LinkedIn <span className="font-normal text-slate-400">(opsional)</span>
+                </label>
+                <input
+                  type="url"
+                  value={linkedin}
+                  onChange={(e) => setLinkedin(e.target.value)}
+                  placeholder="https://linkedin.com/in/..."
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white dark:focus:bg-[#0A1324] dark:border-slate-700 dark:bg-[#0A1324] dark:text-white dark:focus:border-[#00D4FF]"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+                  Portofolio <span className="font-normal text-slate-400">(opsional)</span>
+                </label>
+                <input
+                  type="url"
+                  value={portfolio}
+                  onChange={(e) => setPortfolio(e.target.value)}
+                  placeholder="https://..."
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white dark:focus:bg-[#0A1324] dark:border-slate-700 dark:bg-[#0A1324] dark:text-white dark:focus:border-[#00D4FF]"
+                />
+              </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -345,6 +493,11 @@ function DaftarForm() {
               {submitting ? "Memproses..." : "Daftar Sekarang"}
             </button>
           </div>
+
+          <p className="mt-4 text-center text-xs text-slate-500 sm:text-right dark:text-slate-400">
+            Dengan mendaftar, Anda setuju untuk berpartisipasi secara positif dalam kegiatan
+            komunitas BojonegoroDev.
+          </p>
         </form>
       </div>
     </div>
