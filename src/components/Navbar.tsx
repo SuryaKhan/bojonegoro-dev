@@ -10,7 +10,7 @@ import { useAuth } from "./AuthProvider";
 
 const NAV_LINKS = [
   { href: "/tentang", label: "Tentang" },
-  { href: "/#event", label: "Event" },
+  { href: "/event", label: "Event" },
   { href: "/showcase", label: "Showcase" },
   { href: "/anggota", label: "Anggota" },
   { href: "/jurnal", label: "Jurnal" },

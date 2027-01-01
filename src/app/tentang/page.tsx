@@ -107,7 +107,9 @@ export default function TentangPage() {
                     BojonegoroDev
                   </strong>{" "}
                   adalah komunitas teknologi yang berfokus pada pengembangan skill, kolaborasi,
-                  dan inovasi di bidang IT. Didirikan pada tanggal{" "}
+                  dan inovasi di bidang IT. Diinisiasi sejak{" "}
+                  <strong className="font-semibold text-slate-900 dark:text-white">2025</strong> dan
+                  resmi diluncurkan pada tanggal{" "}
                   <strong className="font-semibold text-slate-900 dark:text-white">
                     1 Januari 2027
                   </strong>

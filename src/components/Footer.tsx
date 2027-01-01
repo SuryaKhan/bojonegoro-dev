@@ -27,7 +27,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#event" className="hover:text-cyan-600 dark:hover:text-[#00D4FF]">
+                <Link href="/event" className="hover:text-cyan-600 dark:hover:text-[#00D4FF]">
                   Agenda &amp; Event
                 </Link>
               </li>
@@ -83,6 +83,16 @@ export function Footer() {
               ) : null}
               <li>
                 <a
+                  href="https://instagram.com/bojonegoro.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cyan-600 dark:hover:text-[#00D4FF]"
+                >
+                  Instagram (@bojonegoro.dev) ↗
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://github.com/bojonegorodev"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -96,7 +106,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row dark:border-slate-800 dark:text-slate-400">
-          <p>© 2026 BojonegoroDev. Dibangun bersama oleh komunitas.</p>
+          <p>© 2027 BojonegoroDev. Dibangun bersama oleh komunitas.</p>
           <p className="font-mono text-cyan-600 dark:text-[#00D4FF]">{"<bojonegoro.dev />"}</p>
         </div>
       </div>
