@@ -3,20 +3,54 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { AlertCircle, LogIn } from "lucide-react";
+import { sendPasswordResetEmail, signInWithEmailAndPassword } from "firebase/auth";
+import { AlertCircle, CheckCircle2, Eye, EyeOff, LogIn } from "lucide-react";
 import { auth, isFirebaseConfigured } from "@/lib/firebase";
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [resetting, setResetting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [resetMessage, setResetMessage] = useState<string | null>(null);
+
+  const handleResetPassword = async () => {
+    setError(null);
+    setResetMessage(null);
+
+    if (!isFirebaseConfigured || !auth) {
+      setError(
+        "Firebase belum dikonfigurasi. Salin .env.example menjadi .env.local lalu isi kredensial Firebase Anda."
+      );
+      return;
+    }
+
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      setError("Masukkan alamat email Anda terlebih dahulu untuk reset kata sandi.");
+      return;
+    }
+
+    setResetting(true);
+    try {
+      await sendPasswordResetEmail(auth, trimmedEmail);
+      setResetMessage(
+        `Link reset kata sandi telah dikirim ke ${trimmedEmail}. Periksa kotak masuk atau folder spam.`
+      );
+    } catch {
+      setError("Gagal mengirim email reset kata sandi. Pastikan alamat email valid.");
+    } finally {
+      setResetting(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+    setResetMessage(null);
 
     if (!isFirebaseConfigured || !auth) {
       setError(
@@ -72,6 +106,13 @@ export default function LoginPage() {
           </div>
         )}
 
+        {resetMessage && (
+          <div className="mt-5 flex items-start gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{resetMessage}</span>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
@@ -88,17 +129,37 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
-              Kata Sandi
-            </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Masukkan kata sandi"
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white dark:focus:bg-[#0A1324] dark:border-slate-700 dark:bg-[#0A1324] dark:text-white dark:focus:border-[#00D4FF]"
-            />
+            <div className="flex items-center justify-between">
+              <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+                Kata Sandi
+              </label>
+              <button
+                type="button"
+                onClick={handleResetPassword}
+                disabled={resetting}
+                className="text-xs font-medium text-cyan-600 hover:underline disabled:opacity-60 dark:text-[#00D4FF]"
+              >
+                {resetting ? "Mengirim..." : "Lupa kata sandi?"}
+              </button>
+            </div>
+            <div className="relative mt-1.5">
+              <input
+                type={showPassword ? "text" : "password"}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Masukkan kata sandi"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 pr-10 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white dark:focus:bg-[#0A1324] dark:border-slate-700 dark:bg-[#0A1324] dark:text-white dark:focus:border-[#00D4FF]"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label="Tampilkan kata sandi"
+                className="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
 
           <button
