@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DISCORD_INVITE_URL } from "@/data/community";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -81,6 +82,16 @@ export function Footer() {
                   </a>
                 </li>
               ) : null}
+              <li>
+                <a
+                  href={DISCORD_INVITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cyan-600 dark:hover:text-[#00D4FF]"
+                >
+                  Discord Server ↗
+                </a>
+              </li>
               <li>
                 <a
                   href="https://instagram.com/bojonegoro.dev"

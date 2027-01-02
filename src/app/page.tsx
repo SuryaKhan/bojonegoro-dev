@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { COMMUNITY_STATS } from "@/data/community";
+import { COMMUNITY_STATS, DISCORD_INVITE_URL } from "@/data/community";
 import { HeroTerminal } from "@/components/home/HeroTerminal";
 import { NetworkBackground } from "@/components/NetworkBackground";
 import { BentoAboutStructure } from "@/components/home/BentoAboutStructure";
@@ -72,6 +72,18 @@ export default function HomePage() {
                   <ArrowUpRight className="h-4 w-4 text-slate-400" />
                 </Link>
               </div>
+
+              <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+                Atau diskusi kode &amp; voice session di{" "}
+                <a
+                  href={DISCORD_INVITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition hover:text-cyan-600 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-[#00D4FF]"
+                >
+                  Discord Server ↗
+                </a>
+              </p>
             </div>
 
             <div className="lg:col-span-6">

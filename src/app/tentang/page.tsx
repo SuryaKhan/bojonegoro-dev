@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck, Sparkles, Users } from "lucide-react";
-import { FOCUS_TRACKS, STRUCTURE_DIVISIONS } from "@/data/community";
+import { DISCORD_INVITE_URL, FOCUS_TRACKS, STRUCTURE_DIVISIONS } from "@/data/community";
 
 export const metadata: Metadata = {
   title: "Tentang Kami — BojonegoroDev",
@@ -87,6 +87,18 @@ export default function TentangPage() {
               <span>Lihat Direktori Anggota</span>
             </Link>
           </div>
+
+          <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+            Atau gabung diskusi teknis &amp; study room di{" "}
+            <a
+              href={DISCORD_INVITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition hover:text-cyan-600 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-[#00D4FF]"
+            >
+              Discord Server ↗
+            </a>
+          </p>
         </div>
       </section>
 

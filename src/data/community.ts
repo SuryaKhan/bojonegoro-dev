@@ -276,3 +276,5 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
 ];
 
 export const DIRECTORY_MEMBERS: DirectoryMember[] = [];
+
+export const DISCORD_INVITE_URL = "https://discord.gg/rPAdUzMmWq";
